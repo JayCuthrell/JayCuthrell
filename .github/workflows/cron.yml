@@ -1,9 +1,15 @@
 name: cron
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - master
+    paths:
+      - "src/**"
+      - "FOOTER.md"
+      - ".github/workflows/cron.yml"
+      - "requirements.txt"
   schedule:
     - cron: "25 1 * * *"
 
@@ -14,31 +20,43 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: 🍽️ Get working copy
         uses: actions/checkout@v4
         with:
           fetch-depth: 1                                                                 
       
-      - name: 🐍 Set up Python 3.12                               
-        uses: actions/setup-python@v5                             
-        with:                                 
-          python-version: '3.12' 
-                                                            
-      - name: 💿 Install requirements                           
-        run: pip install feedparser pytz emoji
-        
+      - name: 📦 Cache YouTube feed fallback
+        uses: actions/cache@v4
+        with:
+          path: src/youtube_cache.json
+          key: youtube-rss-cache-${{ github.run_id }}
+          restore-keys: |
+            youtube-rss-cache-
+
+      - name: 🐍 Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: 💿 Install requirements
+        run: pip install -r requirements.txt
+
       - name: 🍳 Update README
         run: |
           cd ${GITHUB_WORKSPACE}/src/
           python readme.py
-          
+
       - name: 🚀 Deploy
         run: |
-          git config user.name "${GITHUB_ACTOR}"
-          git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          # Removed the ../ since this step runs in the root directory!
-          git add README.md
-          # Only commit and push if there are actually changes to avoid failing the workflow
-          git diff-index --quiet HEAD || git commit -m "feat(auto generate): Updated content"
-          git push origin master
+          if ! git diff --quiet README.md; then
+            git config user.name "${GITHUB_ACTOR}"
+            git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
+            git add README.md
+            git commit -m "feat(auto generate): Updated content"
+            git push origin master
+          else
+            echo "No changes to README.md; skipping commit and push."
+          fi
