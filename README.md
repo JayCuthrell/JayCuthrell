@@ -7,19 +7,19 @@
 
 ### Recent Newsletter Issues by Jay Cuthrell on [fudge.org](https://fudge.org) and [cuthrell.consulting](https://cuthrell.consulting)
 <!-- recent_posts_start -->
+ - 📰 [My Fediverse Digest for November 2026](https://fudge.org/archive/fediverse-digest-2026-11/) 2026 Nov 29
  - 📰 [WTF 35: Frontier Proofs, Agent Benchmarks, and Silicon Reallocation](https://fudge.org/archive/wtf-035/) 2026 Nov 28
  - 📰 [What The Fudge for November 22, 2026: A Record IPO, Licensing, and Scale](https://fudge.org/archive/wtf-034/) 2026 Nov 21
  - 📰 [What The Fudge for November 15, 2026: Leadership Transition, Debt Discipline, and Capital Flows](https://fudge.org/archive/wtf-033/) 2026 Nov 14
  - 📰 [What The Fudge for November 8, 2026: Elections and Electrons](https://fudge.org/archive/wtf-032/) 2026 Nov 07
  - 📰 [What The Fudge for November 1, 2026: $3T CAPEX Reckoning, Credit Tightrope, and Enterprise Flows](https://fudge.org/archive/wtf-031/) 2026 Oct 31
- - 📰 [What The Fudge for October 25, 2026: PHP2Shell, Capital, and Infrastructure Lock-In](https://fudge.org/archive/wtf-030/) 2026 Oct 24
- - 📰 [What The Fudge for October 18, 2026: AI in the Workplace, Security Paradoxes, Funding, and M&A](https://fudge.org/archive/wtf-029/) 2026 Oct 17
+ - 📰 [My Fediverse Digest for October 2026](https://fudge.org/archive/fediverse-digest-2026-10/) 2026 Oct 30
 <!-- recent_posts_end -->
 
 <!-- footer_start -->
 <hr>
 <div align="center">
-My README.md was last auto generated Sun Nov 29 22:22:48 2026 EST
+My README.md was last auto generated Tue Dec  1 20:39:16 2026 EST
 <br>
 This auto generated README.md file is created by code based on examples from <a href="https://towardsdatascience.com/auto-updating-your-github-profile-with-python-cde87b638168" target="_blank">@dylanroy</a> and <a href="https://github.com/eugeneyan" target="_blank">@eugeneyan</a>.
 <br>
